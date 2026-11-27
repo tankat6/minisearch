@@ -1,0 +1,1 @@
+"""MiniSearch: a small search engine built from scratch."""
