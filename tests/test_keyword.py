@@ -63,4 +63,9 @@ def test_multiple_matching_terms(collection):
     results = keyword_search(collection, "day cats")
 
     assert results == [SearchResult("d3", 2)]
+
+def test_result_limit_preserves_ranking(collection):
+    results = keyword_search(collection, "java python", limit=1)
+
+    assert results == [SearchResult("d2", 2)]
     
