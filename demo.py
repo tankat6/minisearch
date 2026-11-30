@@ -1,6 +1,6 @@
 from minisearch.documents import DocumentCollection
-from minisearch.keyword import keyword_search
-
+from minisearch.inverted_index import InvertedIndex
+from minisearch.indexed_search import indexed_keyword_search
 
 def main() -> None:
     docs = DocumentCollection()
@@ -8,6 +8,8 @@ def main() -> None:
     docs.add("1", "Python is a programming language")
     docs.add("2", "Java and Python are popular languages")
     docs.add("3", "Cats sleep during the day")
+
+    index = InvertedIndex(docs)
 
     print("MiniSearch")
     print("Type 'quit' to exit.")
@@ -18,8 +20,7 @@ def main() -> None:
         if query.lower() == "quit":
             break
 
-        results = keyword_search(docs, query)
-
+        results = indexed_keyword_search(index, query)
         if not results:
             print("No results found.")
             continue

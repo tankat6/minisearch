@@ -1,1 +1,1 @@
-"""MiniSearch: a small search engine built from scratch."""
+"""A lightweight search engine written in Python."""
