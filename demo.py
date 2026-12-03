@@ -1,7 +1,6 @@
 from minisearch.documents import DocumentCollection
 from minisearch.inverted_index import InvertedIndex
-from minisearch.indexed_search import indexed_keyword_search
-
+from minisearch.tfidf_search import tfidf_search
 def main() -> None:
     docs = DocumentCollection()
 
@@ -20,7 +19,7 @@ def main() -> None:
         if query.lower() == "quit":
             break
 
-        results = indexed_keyword_search(index, query)
+        results = tfidf_search(docs, index, query)
         if not results:
             print("No results found.")
             continue
