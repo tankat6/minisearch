@@ -1,3 +1,4 @@
+from minisearch.phrase_search import phrase_search
 from minisearch.documents import DocumentCollection
 from minisearch.inverted_index import InvertedIndex
 from minisearch.tfidf_search import tfidf_search
@@ -19,7 +20,10 @@ def main() -> None:
         if query.lower() == "quit":
             break
 
-        results = tfidf_search(docs, index, query)
+        if query.startswith('"') and query.endswith('"'):
+            results = phrase_search(docs, query[1:-1])
+        else:
+            results = tfidf_search(docs, index, query)
         if not results:
             print("No results found.")
             continue
@@ -27,7 +31,7 @@ def main() -> None:
         for result in results:
             document = docs.get(result.doc_id)
             if document is not None:
-                print(f"[Score: {result.score}] {document.text}")
+                print(f"[Score: {result.score:.3f}] {document.text}")
 
 
 if __name__ == "__main__":
