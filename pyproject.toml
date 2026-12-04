@@ -8,10 +8,18 @@ version = "0.1.0"
 description = "A small search engine that grows from keyword matching to hybrid semantic search."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+
+dependencies = [
+    "fastapi",
+    "uvicorn",
+]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = [
+    "pytest>=8",
+    "httpx",
+]
+
 
 [tool.setuptools]
 packages = ["minisearch"]
