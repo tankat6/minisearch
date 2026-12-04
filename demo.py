@@ -1,7 +1,7 @@
 from minisearch.phrase_search import phrase_search
 from minisearch.documents import DocumentCollection
 from minisearch.inverted_index import InvertedIndex
-from minisearch.tfidf_search import tfidf_search
+from minisearch.bm25 import bm25_search
 def main() -> None:
     docs = DocumentCollection()
 
@@ -23,7 +23,7 @@ def main() -> None:
         if query.startswith('"') and query.endswith('"'):
             results = phrase_search(docs, query[1:-1])
         else:
-            results = tfidf_search(docs, index, query)
+            results = bm25_search(docs, index, query)
         if not results:
             print("No results found.")
             continue
