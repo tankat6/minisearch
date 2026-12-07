@@ -43,7 +43,7 @@ Search: "machine learning"
 Search: quit
 ```
 
-Normal queries use BM25 ranking. Queries enclosed in double quotes use exact phrase matching.
+Normal queries use BM25 ranking. A query wrapped in one pair of double quotes, like `"machine learning"`, uses exact phrase matching. Any other use of quotes, such as `"machine" and "data"`, is treated as a normal BM25 query.
 
 ## REST API
 
@@ -60,6 +60,7 @@ By default, it runs at `http://127.0.0.1:8000`.
 | `GET /health` | Returns the service's health status |
 | `GET /search?q=python` | Searches documents using BM25 |
 | `GET /search?q="machine learning"` | Searches for an exact phrase |
+| `GET /search?q=python&limit=5` | Returns at most 5 results (default 10, maximum 100) |
 | `GET /docs` | Interactive API documentation |
 
 Example using curl:
@@ -68,7 +69,19 @@ Example using curl:
 curl "http://127.0.0.1:8000/search?q=python"
 ```
 
-The search endpoint returns JSON containing the query and matching documents with their IDs, relevance scores, and text.
+The search endpoint returns JSON containing the query, the search mode (`bm25` or `phrase`), and matching documents with their IDs, scores, and text. BM25 scores are relevance scores; phrase scores count how many times the phrase appears in the document. For example, `/search?q=python&limit=1` returns:
+
+```json
+{
+  "query": "python",
+  "mode": "bm25",
+  "results": [
+    {"doc_id": "1", "score": 0.4963, "text": "Python is a programming language"}
+  ]
+}
+```
+
+The query `q` must contain at least one non-space character and be at most 200 characters long. Invalid `q` or `limit` values return HTTP 422.
 
 Currently, the API uses a small, hardcoded sample collection rather than accepting arbitrary document uploads.
 
@@ -90,10 +103,12 @@ minisearch/
 │   ├── api.py
 │   ├── bm25.py
 │   ├── documents.py
+│   ├── engine.py
 │   ├── indexed_search.py
 │   ├── inverted_index.py
 │   ├── keyword.py
 │   ├── phrase_search.py
+│   ├── query.py
 │   ├── tfidf.py
 │   ├── tfidf_search.py
 │   └── tokenizer.py

@@ -1,37 +1,37 @@
-from minisearch.phrase_search import phrase_search
-from minisearch.documents import DocumentCollection
-from minisearch.inverted_index import InvertedIndex
-from minisearch.bm25 import bm25_search
+from minisearch.engine import SearchEngine
+from minisearch.query import run_search
+
+
 def main() -> None:
-    docs = DocumentCollection()
+    engine = SearchEngine()
 
-    docs.add("1", "Python is a programming language")
-    docs.add("2", "Java and Python are popular languages")
-    docs.add("3", "Cats sleep during the day")
-
-    index = InvertedIndex(docs)
+    engine.add("1", "Python is a programming language")
+    engine.add("2", "Java and Python are popular languages")
+    engine.add("3", "Cats sleep during the day")
 
     print("MiniSearch")
     print("Type 'quit' to exit.")
 
     while True:
-        query = input("\nSearch: ").strip()
+        try:
+            query = input("\nSearch: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            # Ctrl-D or Ctrl-C: exit cleanly instead of showing a traceback.
+            print()
+            break
 
         if query.lower() == "quit":
             break
 
-        if query.startswith('"') and query.endswith('"'):
-            results = phrase_search(docs, query[1:-1])
-        else:
-            results = bm25_search(docs, index, query)
+        _, results = run_search(engine, query)
+
         if not results:
             print("No results found.")
             continue
 
         for result in results:
-            document = docs.get(result.doc_id)
-            if document is not None:
-                print(f"[Score: {result.score:.3f}] {document.text}")
+            document = engine.get(result.doc_id)
+            print(f"[Score: {result.score:.3f}] {document.text}")
 
 
 if __name__ == "__main__":
