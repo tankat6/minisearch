@@ -1,15 +1,27 @@
+
 """Turn raw text into a list of normalized tokens (words)."""
 
-import re
+import unicodedata
+from itertools import groupby
 
-# A token is a run of letters or digits. Everything else separates tokens.
-_TOKEN_PATTERN = re.compile(r"[a-z0-9]+")
+
+def _is_word_char(char: str) -> bool:
+    """Check if a character is a letter, digit, or combining mark."""
+    return char.isalnum() or unicodedata.category(char).startswith("M")
 
 
 def tokenize(text: str) -> list[str]:
-    """Lowercase the text and split it into tokens.
+    """Normalize text and split it into words.
 
     >>> tokenize("Hello, World! Python 3")
     ['hello', 'world', 'python', '3']
+    >>> tokenize("Café Müller")
+    ['café', 'müller']
     """
-    return _TOKEN_PATTERN.findall(text.lower())
+    normalized = unicodedata.normalize("NFC", text.casefold())
+
+    return [
+        "".join(chars)
+        for is_word, chars in groupby(normalized, key=_is_word_char)
+        if is_word
+    ]

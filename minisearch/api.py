@@ -1,10 +1,7 @@
 
 from fastapi import FastAPI, Query
 
-from minisearch.bm25 import bm25_search
-from minisearch.documents import DocumentCollection
-from minisearch.inverted_index import InvertedIndex
-from minisearch.phrase_search import phrase_search
+from minisearch.engine import SearchEngine
 
 
 app = FastAPI(
@@ -16,12 +13,10 @@ app = FastAPI(
     },
 )
 
-docs = DocumentCollection()
-docs.add("1", "Python is a programming language")
-docs.add("2", "Java and Python are popular languages")
-docs.add("3", "Machine learning uses data and algorithms")
-
-index = InvertedIndex(docs)
+engine = SearchEngine()
+engine.add("1", "Python is a programming language")
+engine.add("2", "Java and Python are popular languages")
+engine.add("3", "Machine learning uses data and algorithms")
 
 
 @app.get("/health")
@@ -34,9 +29,9 @@ def search(q: str = Query(min_length=1)):
     query = q.strip()
 
     if query.startswith('"') and query.endswith('"'):
-        results = phrase_search(docs, query[1:-1])
+        results = engine.phrase_search(query[1:-1])
     else:
-        results = bm25_search(docs, index, query)
+        results = engine.bm25_search(query)
 
     return {
         "query": q,
@@ -44,7 +39,7 @@ def search(q: str = Query(min_length=1)):
             {
                 "doc_id": result.doc_id,
                 "score": round(result.score, 4),
-                "text": docs.get(result.doc_id).text,
+                "text": engine.get(result.doc_id).text,
             }
             for result in results
         ],
