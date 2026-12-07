@@ -131,3 +131,14 @@ def test_postings_cannot_modify_index():
     result["2"] = 1
 
     assert index.postings("python") == {"1": 1}
+
+
+def test_unicode_lookup_and_postings():
+    docs = DocumentCollection()
+    docs.add("1", "Straße")
+
+    index = InvertedIndex(docs)
+
+    assert index.lookup("STRASSE") == {"1"}
+    assert index.lookup("Straße") == {"1"}
+    assert index.postings("Straße") == {"1": 1}
