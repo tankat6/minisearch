@@ -1,6 +1,6 @@
+"""BM25 ranking, using the statistics cached in the inverted index."""
 
 import math
-from collections import Counter
 
 from minisearch.documents import DocumentCollection
 from minisearch.inverted_index import InvertedIndex
@@ -16,31 +16,31 @@ def bm25_search(
     k1: float = 1.5,
     b: float = 0.75,
 ) -> list[SearchResult]:
+    """Rank documents for `query` with BM25.
+
+    All the numbers BM25 needs (term counts, document lengths, document
+    count) come from the index, so only documents that contain a query
+    term are touched. `collection` is no longer read; it stays in the
+    signature so existing callers keep working.
+    """
     if limit < 1:
         raise ValueError("limit must be at least 1")
     if k1 <= 0 or not 0 <= b <= 1:
         raise ValueError("invalid BM25 parameters")
 
-    documents = list(collection)
-    total_docs = len(documents)
-
+    total_docs = index.document_count()
     if total_docs == 0:
         return []
 
-    lengths = {
-        doc.doc_id: len(tokenize(doc.text))
-        for doc in documents
-    }
-
-    avg_length = sum(lengths.values()) / total_docs
+    avg_length = index.total_length() / total_docs
     if avg_length == 0:
         return []
 
     scores: dict[str, float] = {}
 
     for term in set(tokenize(query)):
-        matching_docs = index.lookup(term)
-        df = len(matching_docs)
+        postings = index.postings(term)
+        df = len(postings)
 
         if df == 0:
             continue
@@ -49,12 +49,8 @@ def bm25_search(
             1 + (total_docs - df + 0.5) / (df + 0.5)
         )
 
-        for doc_id in matching_docs:
-            document = collection.get(doc_id)
-            counts = Counter(tokenize(document.text))
-            tf = counts[term]
-
-            length_norm = 1 - b + b * lengths[doc_id] / avg_length
+        for doc_id, tf in postings.items():
+            length_norm = 1 - b + b * index.doc_length(doc_id) / avg_length
 
             score = idf * (
                 tf * (k1 + 1)
