@@ -39,8 +39,6 @@ def test_missing_query():
     assert response.status_code == 422
 
 
-# --- Search mode ----------------------------------------------------------------
-
 def test_response_includes_bm25_mode():
     response = client.get("/search", params={"q": "python"})
     assert response.json()["mode"] == "bm25"
@@ -75,7 +73,6 @@ def test_several_quoted_sections_use_bm25():
     assert body["results"][0]["doc_id"] == "3"
 
 
-# --- Result limit -----------------------------------------------------------------
 
 def test_limit_caps_results():
     response = client.get("/search", params={"q": "python", "limit": 1})
@@ -106,7 +103,6 @@ def test_invalid_limit_is_rejected(limit):
     assert response.status_code == 422
 
 
-# --- Query validation ---------------------------------------------------------------
 
 @pytest.mark.parametrize("q", ["", "   ", "\t\n"])
 def test_blank_query_is_rejected(q):

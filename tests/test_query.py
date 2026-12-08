@@ -4,7 +4,6 @@ from minisearch.engine import SearchEngine
 from minisearch.query import BM25, PHRASE, parse_query, run_search
 
 
-# --- parse_query ------------------------------------------------------------
 
 @pytest.mark.parametrize("raw, expected", [
     ('"machine learning"', (PHRASE, "machine learning")),
@@ -27,21 +26,20 @@ def test_unquoted_query_uses_bm25(raw, expected):
 
 
 @pytest.mark.parametrize("raw", [
-    '"machine" and "data"',         # several quoted sections
-    '"machine learning" "data"',    # two phrases side by side
-    '"machine learning" python',    # phrase plus extra words
+    '"machine" and "data"',
+    '"machine learning" "data"',
+    '"machine learning" python',
     'python "machine learning"',
-    '"machine learning',            # unbalanced quotes
+    '"machine learning',
     'machine learning"',
-    '"',                            # a lone quote mark
-    '"a "b" c"',                    # nested quotes
+    '"',
+    '"a "b" c"',
 ])
 def test_anything_else_with_quotes_uses_bm25(raw):
     mode, _ = parse_query(raw)
     assert mode == BM25
 
 
-# --- run_search ---------------------------------------------------------------
 
 @pytest.fixture
 def engine():
@@ -73,8 +71,6 @@ def test_plain_query_runs_bm25(engine):
 
 
 def test_several_quoted_sections_search_all_words(engine):
-    # Regression: this used to become the phrase `machine" and "data`,
-    # which matched nothing.
     mode, results = run_search(engine, '"machine" and "data"')
 
     assert mode == BM25

@@ -1,4 +1,6 @@
 
+"""Exact phrase search."""
+
 from minisearch.documents import DocumentCollection
 from minisearch.keyword import SearchResult
 from minisearch.tokenizer import tokenize
@@ -9,6 +11,7 @@ def phrase_search(
     phrase: str,
     limit: int = 10,
 ) -> list[SearchResult]:
+    """Find documents containing the words in the given order."""
     if limit < 1:
         raise ValueError("limit must be at least 1")
 
@@ -31,4 +34,3 @@ def phrase_search(
 
     results.sort(key=lambda result: (-result.score, result.doc_id))
     return results[:limit]
- 

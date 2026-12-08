@@ -19,7 +19,6 @@ def test_tokenize_lowercases_and_strips_punctuation() -> None:
 
 
 def test_document_matching_more_terms_ranks_first(collection: DocumentCollection) -> None:
-    # d2 contains both "java" and "python"; d1 only contains "python".
     results = keyword_search(collection, "java python")
 
     assert results == [SearchResult("d2", 2), SearchResult("d1", 1)]

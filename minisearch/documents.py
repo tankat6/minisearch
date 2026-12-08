@@ -1,4 +1,5 @@
-"""Documents and the collection that stores them."""
+
+"""Document storage."""
 
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -6,22 +7,20 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Document:
-    """A single searchable document. Frozen, so it can't be changed after creation."""
+    """A searchable document with a unique ID."""
 
     doc_id: str
     text: str
 
 
 class DocumentCollection:
-    """Stores documents by ID and remembers the order they were added."""
+    """Stores documents by ID."""
 
     def __init__(self) -> None:
-        # Python dicts keep insertion order, so this is both a hash map
-        # (O(1) lookup by ID) and an ordered list of documents.
         self._documents: dict[str, Document] = {}
 
     def add(self, doc_id: str, text: str) -> Document:
-        """Add a document. Raises ValueError for blank input or a duplicate ID."""
+        """Add a document if its ID and text are valid."""
         if not doc_id.strip():
             raise ValueError("doc_id must not be empty")
         if not text.strip():
@@ -34,7 +33,6 @@ class DocumentCollection:
         return document
 
     def get(self, doc_id: str) -> Document | None:
-        """Return the document with this ID, or None if it doesn't exist."""
         return self._documents.get(doc_id)
 
     def __len__(self) -> int:

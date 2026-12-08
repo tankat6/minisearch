@@ -21,7 +21,6 @@ def ids(results):
     return [result.doc_id for result in results]
 
 
-# --- Adding documents -----------------------------------------------------
 
 def test_add_returns_document_and_stores_it(engine):
     document = engine.add("4", "Rust is fast")
@@ -34,8 +33,6 @@ def test_add_returns_document_and_stores_it(engine):
 def test_get_missing_document_returns_none(engine):
     assert engine.get("nope") is None
 
-
-# --- Synchronization: documents added later are searchable ------------------
 
 def test_document_added_after_a_search_is_found(engine):
     # Previously, an index built before this add() would never see doc 4.
@@ -58,8 +55,7 @@ def test_later_document_joins_existing_results(engine):
 
 
 def test_scores_match_an_index_built_from_scratch(engine):
-    # Adding one at a time must give exactly the same scores as building
-    # the collection and index in one go.
+    # Incremental indexing should match a fresh index.
     engine.add("4", "python tutorial for beginners")
 
     collection = DocumentCollection()
@@ -80,8 +76,6 @@ def test_scores_match_an_index_built_from_scratch(engine):
     )
 
 
-# --- Rejected documents leave the engine unchanged --------------------------
-
 def test_duplicate_id_is_rejected(engine):
     with pytest.raises(ValueError, match="duplicate"):
         engine.add("1", "banana")
@@ -91,8 +85,7 @@ def test_duplicate_id_is_rejected(engine):
 
 
 def test_rejected_duplicate_is_not_indexed(engine):
-    # If the index were updated before the duplicate check, "banana"
-    # would point to doc 1, whose text doesn't contain it.
+    # A rejected document should not affect the index.
     with pytest.raises(ValueError):
         engine.add("1", "banana")
 
@@ -124,7 +117,6 @@ def test_engine_still_works_after_a_rejected_add(engine):
     assert ids(engine.bm25_search("banana")) == ["4"]
 
 
-# --- Edge cases -------------------------------------------------------------
 
 def test_empty_engine_returns_no_results():
     empty = SearchEngine()

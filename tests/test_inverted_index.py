@@ -56,7 +56,6 @@ def test_lookup_cannot_modify_index():
     assert index.lookup("python") == {"1"}
 
 
-# --- Cached statistics for ranking --------------------------------------------
 
 
 def test_postings_store_term_counts():

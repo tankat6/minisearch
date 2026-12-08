@@ -1,4 +1,6 @@
 
+"""Keyword search using the inverted index."""
+
 from collections import Counter
 
 from minisearch.inverted_index import InvertedIndex

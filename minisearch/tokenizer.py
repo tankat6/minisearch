@@ -1,23 +1,17 @@
 
-"""Turn raw text into a list of normalized tokens (words)."""
+"""Text tokenization."""
 
 import unicodedata
 from itertools import groupby
 
 
 def _is_word_char(char: str) -> bool:
-    """Check if a character is a letter, digit, or combining mark."""
+    """Check for letters, numbers, and Unicode marks."""
     return char.isalnum() or unicodedata.category(char).startswith("M")
 
 
 def tokenize(text: str) -> list[str]:
-    """Normalize text and split it into words.
-
-    >>> tokenize("Hello, World! Python 3")
-    ['hello', 'world', 'python', '3']
-    >>> tokenize("Café Müller")
-    ['café', 'müller']
-    """
+    """Normalize text and split it into words."""
     normalized = unicodedata.normalize("NFC", text.casefold())
 
     return [

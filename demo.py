@@ -1,3 +1,4 @@
+
 from minisearch.engine import SearchEngine
 from minisearch.query import run_search
 
@@ -16,7 +17,6 @@ def main() -> None:
         try:
             query = input("\nSearch: ").strip()
         except (EOFError, KeyboardInterrupt):
-            # Ctrl-D or Ctrl-C: exit cleanly instead of showing a traceback.
             print()
             break
 

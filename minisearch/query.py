@@ -1,4 +1,5 @@
-"""Turn a raw query string into a search, shared by the API and the demo."""
+
+"""Query handling for the API and demo."""
 
 from minisearch.engine import SearchEngine
 from minisearch.keyword import SearchResult
@@ -8,17 +9,7 @@ PHRASE = "phrase"
 
 
 def parse_query(raw_query: str) -> tuple[str, str]:
-    """Decide how to search for `raw_query`. Returns (mode, text).
-
-    A query wrapped in one pair of double quotes, like "machine learning",
-    is an exact phrase search for the text inside the quotes.
-
-    Anything else uses BM25, including a query with several quoted parts,
-    like "machine" and "data". Treating that as one phrase would search
-    for the words `machine and data` in a row, which is almost never what
-    the user meant. The tokenizer ignores the quote marks, so BM25 simply
-    searches for all the words.
-    """
+    """Use phrase search for a fully quoted query, otherwise BM25."""
     query = raw_query.strip()
 
     is_one_quoted_phrase = (
@@ -36,7 +27,7 @@ def parse_query(raw_query: str) -> tuple[str, str]:
 def run_search(
     engine: SearchEngine, raw_query: str, limit: int = 10
 ) -> tuple[str, list[SearchResult]]:
-    """Parse `raw_query` and run the matching search. Returns (mode, results)."""
+    """Run the search and return its mode and results."""
     mode, text = parse_query(raw_query)
 
     if mode == PHRASE:

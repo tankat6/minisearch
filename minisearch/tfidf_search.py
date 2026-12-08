@@ -1,4 +1,5 @@
-"""TF-IDF ranking, using the statistics cached in the inverted index."""
+
+"""TF-IDF search using the inverted index."""
 
 from minisearch.documents import DocumentCollection
 from minisearch.inverted_index import InvertedIndex
@@ -13,12 +14,7 @@ def tfidf_search(
     query: str,
     limit: int = 10,
 ) -> list[SearchResult]:
-    """Rank documents for `query` by the sum of TF-IDF over query terms.
-
-    TF is (term count / document length), both read from the index, so
-    documents are never re-tokenized. `collection` is no longer read; it
-    stays in the signature so existing callers keep working.
-    """
+    """Rank documents by their TF-IDF scores."""
     if limit < 1:
         raise ValueError("limit must be at least 1")
 
@@ -34,8 +30,7 @@ def tfidf_search(
         if not postings:
             continue
 
-        # IDF depends only on the term, so compute it once per term,
-        # not once per matching document.
+        # Calculate IDF once per term.
         idf = inverse_document_frequency(total_docs, len(postings))
 
         for doc_id, count in postings.items():

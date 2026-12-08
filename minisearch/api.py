@@ -1,4 +1,6 @@
 
+"""Search API."""
+
 from fastapi import FastAPI, Query
 
 from minisearch.engine import SearchEngine
@@ -34,7 +36,7 @@ def search(
     q: str = Query(
         min_length=1,
         max_length=MAX_QUERY_LENGTH,
-        pattern=r"\S",  # at least one character that isn't whitespace
+        pattern=r"\S",
         description='Search words, or one "quoted phrase" for exact matching.',
     ),
     limit: int = Query(

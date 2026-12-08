@@ -1,4 +1,5 @@
-"""BM25 ranking, using the statistics cached in the inverted index."""
+
+"""BM25 search using the inverted index."""
 
 import math
 
@@ -16,13 +17,7 @@ def bm25_search(
     k1: float = 1.5,
     b: float = 0.75,
 ) -> list[SearchResult]:
-    """Rank documents for `query` with BM25.
-
-    All the numbers BM25 needs (term counts, document lengths, document
-    count) come from the index, so only documents that contain a query
-    term are touched. `collection` is no longer read; it stays in the
-    signature so existing callers keep working.
-    """
+    """Rank documents using BM25 relevance scores."""
     if limit < 1:
         raise ValueError("limit must be at least 1")
     if k1 <= 0 or not 0 <= b <= 1:

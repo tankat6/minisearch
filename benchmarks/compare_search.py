@@ -34,7 +34,7 @@ def main():
 
     assert old() == new()
 
-    old()  # Warm up
+    old()
     new()
 
     old_ms = measure(old)

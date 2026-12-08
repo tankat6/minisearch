@@ -1,9 +1,4 @@
-"""Ranking correctness for the cached BM25 and TF-IDF implementations.
-
-The reference functions below compute each formula the slow, obvious
-way, by re-tokenizing every document on every query, as the code did
-before caching. The fast versions must give the same ranking and scores.
-"""
+"""Check cached BM25 and TF-IDF scores against reference implementations."""
 
 import math
 
@@ -17,7 +12,6 @@ from minisearch.tfidf_search import tfidf_search
 from minisearch.tokenizer import tokenize
 
 
-# --- Slow reference implementations -------------------------------------------
 
 def reference_bm25(texts, query, k1=1.5, b=0.75):
     """Return [(doc_id, score)] best first, computed straight from the formula."""
@@ -97,13 +91,12 @@ QUERIES = [
 ]
 
 
-# --- Hand-computed scores -------------------------------------------------------
 
 def test_bm25_hand_computed_scores():
     collection, index = build({
-        "1": "Python is a programming language",       # 5 tokens
-        "2": "Java and Python are popular languages",  # 6 tokens
-        "3": "Machine learning uses data and algorithms",  # 6 tokens
+        "1": "Python is a programming language",
+        "2": "Java and Python are popular languages",
+        "3": "Machine learning uses data and algorithms",
     })
     idf = math.log(1 + (3 - 2 + 0.5) / (2 + 0.5))
     avg_length = 17 / 3
@@ -135,7 +128,6 @@ def test_tfidf_hand_computed_scores():
     assert results[1].score == pytest.approx(1 / 3 * idf)
 
 
-# --- Formula behavior -------------------------------------------------------------
 
 def test_bm25_shorter_document_ranks_higher():
     collection, index = build({
@@ -173,7 +165,6 @@ def test_rare_term_outranks_common_term(search):
     assert results[0].doc_id == "3"
 
 
-# --- Agreement with the slow reference ------------------------------------------
 
 @pytest.mark.parametrize("query", QUERIES)
 def test_bm25_matches_reference(query):
@@ -212,7 +203,6 @@ def test_limit_keeps_the_top_results(search):
     assert top_two == everything[:2]
 
 
-# --- Documents added after the engine is created -----------------------------------
 
 def test_engine_matches_reference_after_every_add():
     engine = SearchEngine()

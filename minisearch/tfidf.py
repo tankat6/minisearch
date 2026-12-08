@@ -1,6 +1,7 @@
 
+"""TF-IDF scoring calculations."""
+
 import math
-from collections import Counter
 
 from minisearch.tokenizer import tokenize
 

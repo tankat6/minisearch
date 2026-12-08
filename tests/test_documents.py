@@ -31,7 +31,7 @@ def test_duplicate_id_is_rejected() -> None:
 
     with pytest.raises(ValueError, match="duplicate"):
         collection.add("d1", "replacement")
-    assert collection.get("d1").text == "original"  # unchanged
+    assert collection.get("d1").text == "original"
 
 
 @pytest.mark.parametrize("doc_id, text", [("", "text"), ("   ", "text"), ("d1", ""), ("d1", "  ")])

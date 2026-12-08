@@ -1,5 +1,3 @@
-"""Compare the original BM25/TF-IDF code with the cached versions.
-
 Run from the project root:
 
     python -m benchmarks.compare_ranking
@@ -22,9 +20,6 @@ from minisearch.keyword import SearchResult
 from minisearch.tfidf import tfidf_score
 from minisearch.tfidf_search import tfidf_search
 from minisearch.tokenizer import tokenize
-
-
-# --- Original implementations (before caching) ---------------------------------
 
 def original_bm25_search(collection, index, query, limit=10, k1=1.5, b=0.75):
     documents = list(collection)
@@ -74,9 +69,6 @@ def original_tfidf_search(collection, index, query, limit=10):
     results = [SearchResult(doc_id, score) for doc_id, score in scores.items()]
     results.sort(key=lambda result: (-result.score, result.doc_id))
     return results[:limit]
-
-
-# --- Benchmark ---------------------------------------------------------------------
 
 def make_documents(num_docs, seed=0):
     """Build a collection of random documents.

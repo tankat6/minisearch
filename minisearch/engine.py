@@ -1,5 +1,5 @@
 
-"""Keep documents and their search index together."""
+"""Search engine for managing documents and running searches."""
 
 from minisearch.bm25 import bm25_search
 from minisearch.documents import Document, DocumentCollection
