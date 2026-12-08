@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "minisearch"
+name = "sift"
 version = "0.1.0"
 description = "A small search engine that grows from keyword matching to hybrid semantic search."
 readme = "README.md"
@@ -22,7 +22,7 @@ dev = [
 
 
 [tool.setuptools]
-packages = ["minisearch"]
+packages = ["sift"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

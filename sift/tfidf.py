@@ -3,7 +3,7 @@
 
 import math
 
-from minisearch.tokenizer import tokenize
+from sift.tokenizer import tokenize
 
 
 def term_frequency(text: str, term: str) -> float:

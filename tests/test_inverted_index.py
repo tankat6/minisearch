@@ -1,7 +1,7 @@
 import pytest
 
-from minisearch.documents import DocumentCollection
-from minisearch.inverted_index import InvertedIndex
+from sift.documents import DocumentCollection
+from sift.inverted_index import InvertedIndex
 
 
 def test_index_finds_documents():

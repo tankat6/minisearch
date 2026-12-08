@@ -1,9 +1,9 @@
 
 """Exact phrase search."""
 
-from minisearch.documents import DocumentCollection
-from minisearch.keyword import SearchResult
-from minisearch.tokenizer import tokenize
+from sift.documents import DocumentCollection
+from sift.keyword import SearchResult
+from sift.tokenizer import tokenize
 
 
 def phrase_search(

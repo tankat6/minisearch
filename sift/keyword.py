@@ -3,8 +3,8 @@
 
 from dataclasses import dataclass
 
-from minisearch.documents import DocumentCollection
-from minisearch.tokenizer import tokenize
+from sift.documents import DocumentCollection
+from sift.tokenizer import tokenize
 
 
 @dataclass(frozen=True)

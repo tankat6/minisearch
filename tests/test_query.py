@@ -1,7 +1,7 @@
 import pytest
 
-from minisearch.engine import SearchEngine
-from minisearch.query import BM25, PHRASE, parse_query, run_search
+from sift.engine import SearchEngine
+from sift.query import BM25, PHRASE, parse_query, run_search
 
 
 

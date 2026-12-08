@@ -3,7 +3,7 @@ import math
 
 import pytest
 
-from minisearch.tfidf import (
+from sift.tfidf import (
     term_frequency,
     inverse_document_frequency,
     tfidf_score,

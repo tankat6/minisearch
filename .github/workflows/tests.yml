@@ -1,4 +1,5 @@
-name: MiniSearch Tests
+
+name: Sift Tests
 
 on:
   push:

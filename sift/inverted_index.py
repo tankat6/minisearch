@@ -3,8 +3,8 @@
 
 from collections import Counter
 
-from minisearch.documents import DocumentCollection
-from minisearch.tokenizer import tokenize
+from sift.documents import DocumentCollection
+from sift.tokenizer import tokenize
 
 
 class InvertedIndex:

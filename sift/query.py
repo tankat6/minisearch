@@ -1,8 +1,8 @@
 
 """Query handling for the API and demo."""
 
-from minisearch.engine import SearchEngine
-from minisearch.keyword import SearchResult
+from sift.engine import SearchEngine
+from sift.keyword import SearchResult
 
 BM25 = "bm25"
 PHRASE = "phrase"

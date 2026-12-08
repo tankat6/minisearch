@@ -3,10 +3,10 @@
 
 import math
 
-from minisearch.documents import DocumentCollection
-from minisearch.inverted_index import InvertedIndex
-from minisearch.keyword import SearchResult
-from minisearch.tokenizer import tokenize
+from sift.documents import DocumentCollection
+from sift.inverted_index import InvertedIndex
+from sift.keyword import SearchResult
+from sift.tokenizer import tokenize
 
 
 def bm25_search(

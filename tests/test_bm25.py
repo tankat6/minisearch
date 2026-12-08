@@ -1,9 +1,9 @@
 
 import pytest
 
-from minisearch.bm25 import bm25_search
-from minisearch.documents import DocumentCollection
-from minisearch.inverted_index import InvertedIndex
+from sift.bm25 import bm25_search
+from sift.documents import DocumentCollection
+from sift.inverted_index import InvertedIndex
 
 
 @pytest.fixture

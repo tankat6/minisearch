@@ -1,6 +1,6 @@
 import pytest
 
-from minisearch.documents import DocumentCollection
+from sift.documents import DocumentCollection
 
 
 def test_add_and_get_document() -> None:

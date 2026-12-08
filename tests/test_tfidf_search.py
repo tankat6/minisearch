@@ -1,9 +1,9 @@
 
 import pytest
 
-from minisearch.documents import DocumentCollection
-from minisearch.inverted_index import InvertedIndex
-from minisearch.tfidf_search import tfidf_search
+from sift.documents import DocumentCollection
+from sift.inverted_index import InvertedIndex
+from sift.tfidf_search import tfidf_search
 
 
 @pytest.fixture

@@ -1,4 +1,4 @@
-# MiniSearch
+# Sift
 
 A lightweight document search engine built in Python. Includes multiple ranking algorithms, an inverted index, exact phrase matching, and a REST API.
 
@@ -16,8 +16,8 @@ A lightweight document search engine built in Python. Includes multiple ranking 
 Requires Python 3.11 or newer.
 
 ```bash
-git clone https://github.com/tankat6/minisearch.git
-cd minisearch
+git clone https://github.com/tankat6/sift.git
+cd sift
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -50,7 +50,7 @@ Normal queries use BM25 ranking. A query wrapped in one pair of double quotes, l
 Start the server:
 
 ```bash
-python -m uvicorn minisearch.api:app --reload
+python -m uvicorn sift.api:app --reload
 ```
 
 By default, it runs at `http://127.0.0.1:8000`.
@@ -98,8 +98,8 @@ The project currently has 73 passing tests covering document operations, indexin
 ## Project Structure
 
 ```text
-minisearch/
-├── minisearch/
+sift/
+├── sift/
 │   ├── api.py
 │   ├── bm25.py
 │   ├── documents.py

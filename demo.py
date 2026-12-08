@@ -1,6 +1,6 @@
 
-from minisearch.engine import SearchEngine
-from minisearch.query import run_search
+from sift.engine import SearchEngine
+from sift.query import run_search
 
 
 def main() -> None:
@@ -10,7 +10,7 @@ def main() -> None:
     engine.add("2", "Java and Python are popular languages")
     engine.add("3", "Cats sleep during the day")
 
-    print("MiniSearch")
+    print("Sift")
     print("Type 'quit' to exit.")
 
     while True:

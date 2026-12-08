@@ -1,9 +1,9 @@
 from time import perf_counter
 
-from minisearch.documents import DocumentCollection
-from minisearch.inverted_index import InvertedIndex
-from minisearch.indexed_search import indexed_keyword_search
-from minisearch.keyword import keyword_search
+from sift.documents import DocumentCollection
+from sift.inverted_index import InvertedIndex
+from sift.indexed_search import indexed_keyword_search
+from sift.keyword import keyword_search
 
 
 def measure(search_fn, rounds=100):

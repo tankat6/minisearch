@@ -1,11 +1,11 @@
 import pytest
 
-from minisearch.bm25 import bm25_search
-from minisearch.documents import DocumentCollection
-from minisearch.engine import SearchEngine
-from minisearch.inverted_index import InvertedIndex
-from minisearch.phrase_search import phrase_search
-from minisearch.tfidf_search import tfidf_search
+from sift.bm25 import bm25_search
+from sift.documents import DocumentCollection
+from sift.engine import SearchEngine
+from sift.inverted_index import InvertedIndex
+from sift.phrase_search import phrase_search
+from sift.tfidf_search import tfidf_search
 
 
 @pytest.fixture

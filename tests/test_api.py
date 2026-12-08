@@ -2,7 +2,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from minisearch.api import app
+from sift.api import app
 
 
 client = TestClient(app)
@@ -64,7 +64,6 @@ def test_result_fields():
 
 
 def test_several_quoted_sections_use_bm25():
-    # Regression: this used to be treated as one phrase and found nothing.
     response = client.get("/search", params={"q": '"machine" and "data"'})
     body = response.json()
 

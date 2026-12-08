@@ -4,12 +4,12 @@ import math
 
 import pytest
 
-from minisearch.bm25 import bm25_search
-from minisearch.documents import DocumentCollection
-from minisearch.engine import SearchEngine
-from minisearch.inverted_index import InvertedIndex
-from minisearch.tfidf_search import tfidf_search
-from minisearch.tokenizer import tokenize
+from sift.bm25 import bm25_search
+from sift.documents import DocumentCollection
+from sift.engine import SearchEngine
+from sift.inverted_index import InvertedIndex
+from sift.tfidf_search import tfidf_search
+from sift.tokenizer import tokenize
 
 
 

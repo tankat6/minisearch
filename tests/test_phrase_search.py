@@ -1,8 +1,8 @@
 
 import pytest
 
-from minisearch.documents import DocumentCollection
-from minisearch.phrase_search import phrase_search
+from sift.documents import DocumentCollection
+from sift.phrase_search import phrase_search
 
 
 @pytest.fixture

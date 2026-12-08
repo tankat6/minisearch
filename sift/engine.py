@@ -1,13 +1,13 @@
 
 """Search engine for managing documents and running searches."""
 
-from minisearch.bm25 import bm25_search
-from minisearch.documents import Document, DocumentCollection
-from minisearch.indexed_search import indexed_keyword_search
-from minisearch.inverted_index import InvertedIndex
-from minisearch.keyword import SearchResult
-from minisearch.phrase_search import phrase_search
-from minisearch.tfidf_search import tfidf_search
+from sift.bm25 import bm25_search
+from sift.documents import Document, DocumentCollection
+from sift.indexed_search import indexed_keyword_search
+from sift.inverted_index import InvertedIndex
+from sift.keyword import SearchResult
+from sift.phrase_search import phrase_search
+from sift.tfidf_search import tfidf_search
 
 
 class SearchEngine:

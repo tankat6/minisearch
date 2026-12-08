@@ -13,13 +13,13 @@ import random
 from collections import Counter
 from time import perf_counter
 
-from minisearch.bm25 import bm25_search
-from minisearch.documents import DocumentCollection
-from minisearch.inverted_index import InvertedIndex
-from minisearch.keyword import SearchResult
-from minisearch.tfidf import tfidf_score
-from minisearch.tfidf_search import tfidf_search
-from minisearch.tokenizer import tokenize
+from sift.bm25 import bm25_search
+from sift.documents import DocumentCollection
+from sift.inverted_index import InvertedIndex
+from sift.keyword import SearchResult
+from sift.tfidf import tfidf_score
+from sift.tfidf_search import tfidf_search
+from sift.tokenizer import tokenize
 
 def original_bm25_search(collection, index, query, limit=10, k1=1.5, b=0.75):
     documents = list(collection)
@@ -125,7 +125,6 @@ def main():
                 old = lambda: original(collection, index, query)
                 new = lambda: cached(collection, index, query)
 
-                # Same documents, same order, exactly the same scores.
                 assert as_pairs(old()) == as_pairs(new()), (name, query)
 
                 old_ms = average_ms(old, rounds=3)

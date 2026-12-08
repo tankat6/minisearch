@@ -3,8 +3,8 @@
 
 from fastapi import FastAPI, Query
 
-from minisearch.engine import SearchEngine
-from minisearch.query import run_search
+from sift.engine import SearchEngine
+from sift.query import run_search
 
 MAX_QUERY_LENGTH = 200
 DEFAULT_LIMIT = 10
@@ -12,7 +12,7 @@ MAX_LIMIT = 100
 
 
 app = FastAPI(
-    title="MiniSearch",
+    title="Sift",
     telemetry={
         "tracing": False,
         "metrics": False,

@@ -1,8 +1,8 @@
 import pytest
 
-from minisearch.documents import DocumentCollection
-from minisearch.keyword import SearchResult, keyword_search
-from minisearch.tokenizer import tokenize
+from sift.documents import DocumentCollection
+from sift.keyword import SearchResult, keyword_search
+from sift.tokenizer import tokenize
 
 
 @pytest.fixture
@@ -67,4 +67,3 @@ def test_result_limit_preserves_ranking(collection):
     results = keyword_search(collection, "java python", limit=1)
 
     assert results == [SearchResult("d2", 2)]
-    

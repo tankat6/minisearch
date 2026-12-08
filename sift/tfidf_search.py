@@ -1,11 +1,11 @@
 
 """TF-IDF search using the inverted index."""
 
-from minisearch.documents import DocumentCollection
-from minisearch.inverted_index import InvertedIndex
-from minisearch.keyword import SearchResult
-from minisearch.tfidf import inverse_document_frequency
-from minisearch.tokenizer import tokenize
+from sift.documents import DocumentCollection
+from sift.inverted_index import InvertedIndex
+from sift.keyword import SearchResult
+from sift.tfidf import inverse_document_frequency
+from sift.tokenizer import tokenize
 
 
 def tfidf_search(

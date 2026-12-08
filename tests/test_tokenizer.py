@@ -3,9 +3,9 @@ import unicodedata
 
 import pytest
 
-from minisearch.documents import DocumentCollection
-from minisearch.inverted_index import InvertedIndex
-from minisearch.tokenizer import tokenize
+from sift.documents import DocumentCollection
+from sift.inverted_index import InvertedIndex
+from sift.tokenizer import tokenize
 
 
 @pytest.mark.parametrize("text, expected", [

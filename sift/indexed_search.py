@@ -3,9 +3,9 @@
 
 from collections import Counter
 
-from minisearch.inverted_index import InvertedIndex
-from minisearch.keyword import SearchResult
-from minisearch.tokenizer import tokenize
+from sift.inverted_index import InvertedIndex
+from sift.keyword import SearchResult
+from sift.tokenizer import tokenize
 
 
 def indexed_keyword_search(
